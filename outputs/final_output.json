@@ -1,0 +1,121 @@
+{
+  "decision": "Roll Back",
+  "rationale": {
+    "failed_criteria": [
+      "Signup Conversion Rate",
+      "D1 Retention",
+      "Payment Success Rate",
+      "Churn Rate",
+      "Feature Adoption Funnel Completion"
+    ],
+    "critical_anomalies": 2
+  },
+  "risk_register": [
+    {
+      "risk_id": "R-001",
+      "category": "Stability",
+      "description": "Crash rate at 4.40% \u2014 above 3% critical threshold. If not resolved within 24h, risk of app store rating degradation and user churn.",
+      "severity": "critical",
+      "probability": "high",
+      "impact": "high",
+      "mitigation": [
+        "Immediate hotfix deployment targeting crash surface in iOS chart-renderer.",
+        "Feature flag to disable dashboard widget for iOS 16.x until patch is validated.",
+        "Monitor crash rate in real-time; trigger rollback if rate exceeds 5%."
+      ],
+      "owner": "Engineering Lead"
+    },
+    {
+      "risk_id": "R-002",
+      "category": "Performance",
+      "description": "API p95 latency at 610ms \u2014 well above 500ms critical threshold. Degrading steadily post-release due to WebSocket load.",
+      "severity": "critical",
+      "probability": "high",
+      "impact": "high",
+      "mitigation": [
+        "Rate-limit WebSocket connections per session to reduce server load.",
+        "Enable caching layer for dashboard queries (Redis 7.2 available).",
+        "Increase connection pool size or throttle new dashboard connections."
+      ],
+      "owner": "Infrastructure / SRE"
+    },
+    {
+      "risk_id": "R-003",
+      "category": "Financial",
+      "description": "Payment success rate at 0.9000 (10.00% failure). DB connection pool contention suspected from release notes.",
+      "severity": "high",
+      "probability": "medium",
+      "impact": "critical",
+      "mitigation": [
+        "Isolate payment DB connection pool from analytics queries immediately.",
+        "Audit all payment transactions since release; issue refunds for failed transactions.",
+        "Add circuit breaker to payment module \u2014 fail gracefully if pool saturated."
+      ],
+      "owner": "Payments Engineering + Finance"
+    },
+    {
+      "risk_id": "R-004",
+      "category": "User Retention",
+      "description": "D1 retention declining post-release. Combined with negative sentiment and churn signals in feedback, first-week user loss is elevated.",
+      "severity": "high",
+      "probability": "medium",
+      "impact": "high",
+      "mitigation": [
+        "Implement targeted re-engagement push notification for users who churned day 8+.",
+        "Review onboarding flow for completion drop-off points.",
+        "Consider in-app 'help' tooltip on new dashboard to improve activation."
+      ],
+      "owner": "Product + Growth"
+    },
+    {
+      "risk_id": "R-005",
+      "category": "Reputational",
+      "description": "NPS proxy at -25. Negative reviews may surface in app stores and social media if not addressed.",
+      "severity": "medium",
+      "probability": "medium",
+      "impact": "medium",
+      "mitigation": [
+        "Proactive status page update and user communication within 2 hours.",
+        "Engage top detractors in feedback directly via Customer Success.",
+        "Prepare app store response templates for 1-2 star reviews."
+      ],
+      "owner": "Marketing / Customer Success"
+    },
+    {
+      "risk_id": "R-006",
+      "category": "Operational",
+      "description": "Support ticket volume surging. At current rate, team will be overwhelmed within 48 hours without additional staffing or ticket deflection.",
+      "severity": "medium",
+      "probability": "high",
+      "impact": "medium",
+      "mitigation": [
+        "Deploy AI-powered ticket deflection (FAQ auto-response) for top 3 issue types.",
+        "Draft and publish self-serve troubleshooting guide within 4 hours.",
+        "Temporary support staff augmentation if volume exceeds 200 tickets/day."
+      ],
+      "owner": "Customer Support Lead"
+    }
+  ],
+  "action_plan": [
+    {
+      "action": "Fix crash issues",
+      "owner": "Engineering"
+    },
+    {
+      "action": "Improve latency",
+      "owner": "Backend Team"
+    },
+    {
+      "action": "Resolve payment failures",
+      "owner": "Payments Team"
+    }
+  ],
+  "communication_plan": {
+    "internal": "Notify all stakeholders about rollout status",
+    "external": "Inform users about ongoing fixes and issues"
+  },
+  "confidence_score": {
+    "value": 0.492,
+    "note": "Confidence based on data quality and risk level"
+  }
+}
